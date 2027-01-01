@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northstar Travels | Thoughtful Journeys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #10243b;
+  --deep: #091a2d;
+  --gold: #c5a46d;
+  --paper: #f7f6f2;
+  --white: #fff;
+  --muted: #687585;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); color: #182536; line-height: 1.65; }
+a { text-decoration: none; color: inherit; }
+.container { width: min(1160px, calc(100% - 48px)); margin: auto; }
+
+.topline {
+  background: var(--deep);
+  color: #dce3e9;
+  padding: 8px 0;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.topline .container {
+  display: flex;
+  justify-content: space-between;
+}
+.topline a { color: var(--gold); }
+
+header {
+  position: absolute;
+  top: 34px;
+  width: 100%;
+  z-index: 10;
+  color: white;
+  border-bottom: 1px solid #ffffff35;
+}
+.nav-wrap {
+  min-height: 86px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font: 22px var(--serif);
+  transform: rotate(45deg);
+}
+.brand-mark span { transform: rotate(-45deg); }
+.brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+nav a:hover { color: var(--gold); }
+.nav-cta { border: 1px solid white; padding: 10px 17px; }
+.menu-toggle { display: none; }
+
+.hero {
+  height: min(850px, 92vh);
+  min-height: 680px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: white;
+  background: var(--deep);
+  overflow: hidden;
+}
+.hero-slides, .hero-slide {
+  position: absolute;
+  inset: 0;
+}
+.hero-slide {
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 1.2s, transform 7s;
+}
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #071627d9, #07162788 48%, #07162720);
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 100px;
+  max-width: 730px;
+}
+.eyebrow, .section-kicker {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+h1 {
+  font: 500 clamp(48px, 6.3vw, 82px)/1.1 var(--serif);
+  margin: 25px 0;
+}
+h1 em { color: #e1c697; }
+.hero-copy {
+  max-width: 500px;
+  font-size: 14px;
+  color: #ffffffd0;
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 49px;
+  padding: 0 23px;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  color: var(--deep);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .2s;
+}
+.button:hover { background: #d8bd91; }
+.button-outline {
+  background: transparent;
+  color: white;
+  border-color: white;
+  margin-left: 10px;
+}
+.button-outline:hover { background: white; color: var(--navy); }
+
+.hero-bottom {
+  position: absolute;
+  z-index: 2;
+  bottom: 35px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hero-note {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffffbb;
+}
+.slide-controls { display: flex; gap: 9px; }
+.slide-dot {
+  width: 26px;
+  height: 3px;
+  border: 0;
+  padding: 0;
+  background: #ffffff70;
+  cursor: pointer;
+}
+.slide-dot.active { background: var(--gold); width: 43px; }
+
+.intro, .approach { background: var(--paper); }
+.intro { padding: 105px 0; }
+.intro-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 90px;
+  align-items: center;
+}
+h2 {
+  font: 500 clamp(34px, 4vw, 49px)/1.2 var(--serif);
+  color: var(--navy);
+  margin: 17px 0 20px;
+}
+.intro-copy {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+.intro-aside {
+  border-left: 1px solid #d8d4ca;
+  padding: 9px 0 9px 36px;
+  font: 500 22px/1.55 var(--serif);
+  color: var(--blue, #294763);
+}
+
+.services { padding: 105px 0; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 35px;
+  margin-bottom: 48px;
+}
+.section-heading h2 { margin-bottom: 0; }
+.section-heading > p {
+  max-width: 330px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #e5e7e8;
+  border-bottom: 1px solid #e5e7e8;
+}
+.service { padding: 35px 31px 39px 0; }
+.service + .service {
+  border-left: 1px solid #e5e7e8;
+  padding-left: 31px;
+}
+.service-number { color: var(--gold); font: 17px var(--serif); }
+.service h3 { color: var(--navy); font: 25px var(--serif); margin: 23px 0 12px; }
+.service p { color: var(--muted); font-size: 13px; line-height: 1.9; }
+
+.destinations {
+  padding: 100px 0 110px;
+  background: var(--navy);
+  color: white;
+}
+.destinations h2 { color: white; }
+.destinations .section-heading > p { color: #b7c2ce; }
+.destination-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 18px;
+}
+.destination-card {
+  height: 410px;
+  position: relative;
+  overflow: hidden;
+  background: #20374e;
+}
+.destination-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s;
+}
+.destination-card:hover img { transform: scale(1.05); }
+.destination-card::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, #05111ee0);
+}
+.destination-info {
+  position: absolute;
+  z-index: 1;
+  left: 25px;
+  bottom: 23px;
+}
+.destination-info small {
+  color: #e1c697;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 9px;
+}
+.destination-info h3 { font: 27px var(--serif); margin: 5px 0; }
+.destination-info p { font-size: 11px; color: #ffffffbd; }
+
+.approach { padding: 105px 0; }
+.approach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+.approach-photo { height: 490px; position: relative; }
+.approach-photo img { width: 100%; height: 100%; object-fit: cover; }
+.photo-caption {
+  position: absolute;
+  bottom: -18px;
+  right: -18px;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 17px 22px;
+  font: 17px var(--serif);
+}
+.steps { margin-top: 30px; }
+.step {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 15px;
+  padding: 17px 0;
+  border-top: 1px solid #deded9;
+}
+.step span { color: #a18458; font: 15px var(--serif); }
+.step strong { display: block; color: var(--navy); font-size: 13px; }
+.step p { color: var(--muted); font-size: 12px; margin: 3px 0 0; }
+
+.contact { padding: 105px 0; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 90px;
+}
+.contact-copy p { color: var(--muted); font-size: 13px; line-height: 2; }
+.contact-detail {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7e8;
+  color: var(--navy);
+  font-size: 12px;
+}
+.contact-detail span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 19px 17px;
+}
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field.full { grid-column: 1 / -1; }
+label {
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+input, select, textarea {
+  width: 100%;
+  border: 1px solid #dfe2e4;
+  background: white;
+  padding: 13px 14px;
+  outline: none;
+  font: 12px var(--sans);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+textarea { min-height: 105px; resize: vertical; }
+.form-message { grid-column: 1 / -1; color: #37634b; font-size: 12px; }
+
+footer { background: var(--deep); color: white; padding: 38px 0; }
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+.footer-copy { color: #aeb9c5; font-size: 10px; }
+.footer-links { display: flex; gap: 23px; font-size: 10px; color: #d6dde4; }
+.footer-credit {
+  color: #8998a8;
+  font-size: 9px;
+  margin-top: 25px;
+  border-top: 1px solid #ffffff20;
+  padding-top: 17px;
+}
+
+@media(max-width:850px) {
+  .intro-grid, .approach-grid, .contact-grid { gap: 45px; }
+  .destination-grid { grid-template-columns: 1fr 1fr; }
+  .destination-card:first-child { grid-column: 1/-1; height: 360px; }
+}
+@media(max-width:650px) {
+  .container { width: calc(100% - 36px); }
+  .topline .container { justify-content: center; }
+  .topline-right { display: none; }
+  .nav-wrap { min-height: 72px; }
+  .menu-toggle {
+    display: block;
+    background: transparent;
+    color: white;
+    border: 1px solid #ffffff80;
+    padding: 9px 12px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--deep);
+    padding: 20px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  nav.open { display: flex; }
+  .hero { min-height: 680px; height: 88vh; }
+  .hero-copy { font-size: 13px; }
+  .button { min-height: 46px; padding: 0 15px; font-size: 9px; }
+  .button-outline { margin: 10px 0 0; }
+  .intro, .services, .destinations, .approach, .contact { padding: 75px 0; }
+  .intro-grid, .approach-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
+  .intro-aside { padding-left: 22px; }
+  .section-heading { display: block; margin-bottom: 32px; }
+  .section-heading > p { margin-top: 15px; }
+  .service-grid { grid-template-columns: 1fr; }
+  .service { padding: 27px 0; }
+  .service + .service {
+    border-left: 0;
+    border-top: 1px solid #e5e7e8;
+    padding-left: 0;
+  }
+  .service h3 { margin-top: 12px; }
+  .destination-grid { grid-template-columns: 1fr; }
+  .destination-card, .destination-card:first-child { grid-column: auto; height: 340px; }
+  .approach-photo { height: 350px; margin-right: 12px; }
+  .photo-caption { right: -12px; }
+  form { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .footer-row { align-items: flex-start; flex-direction: column; }
+  .footer-links { flex-wrap: wrap; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after { scroll-behavior: auto; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline">
+  <div class="container">
+    <span>Thoughtful journeys. Beautifully planned.</span>
+    <span class="topline-right">Independent travel planning &nbsp; <a href="#contact">Start planning ↗</a></span>
+  </div>
+</div>
+
+<header>
+  <div class="container nav-wrap">
+    <a class="brand" href="#home">
+      <span class="brand-mark"><span>N</span></span>
+      <span>NORTHSTAR<small>TRAVELS</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false">MENU</button>
+    <nav id="mainNav">
+      <a href="#about">Our approach</a>
+      <a href="#services">Services</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#contact" class="nav-cta">Plan a journey</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=2200&q=85')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2200&q=85')"></div>
+  </div>
+
+  <div class="container hero-content">
+    <div class="eyebrow">Travel, considered</div>
+    <h1>See more of the world.<br><em>Leave the details to us.</em></h1>
+    <p class="hero-copy">
+      From the first idea to the journey home, we bring the important details together — thoughtful itineraries, well-chosen stays and flight options that make sense.
+    </p>
+    <a class="button" href="#contact">Begin your journey ↗</a>
+    <a class="button button-outline" href="#destinations">Explore destinations</a>
+  </div>
+
+  <div class="container hero-bottom">
+    <div class="hero-note">A more considered way to travel</div>
+    <div class="slide-controls">
+      <button class="slide-dot active" aria-label="Slide 1"></button>
+      <button class="slide-dot" aria-label="Slide 2"></button>
+      <button class="slide-dot" aria-label="Slide 3"></button>
+    </div>
+  </div>
+</section>
+
+<section class="intro" id="about">
+  <div class="container intro-grid">
+    <div>
+      <div class="section-kicker">A little about us</div>
+      <h2>Good journeys begin with a good plan.</h2>
+      <p class="intro-copy">
+        Travel should feel exciting long before departure. Northstar Travels is a fictional independent travel planning studio created around one simple idea: make it easier to plan a trip that feels right for you. We bring flights, accommodation and destination research into one clear plan.
+      </p>
+    </div>
+    <div class="intro-aside">
+      “The best itineraries leave room for discovery — and take the stress out of everything around it.”
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">What we can arrange</div>
+        <h2>Every detail, thoughtfully considered.</h2>
+      </div>
+      <p>Practical travel planning, brought together around your destination, pace and priorities.</p>
+    </div>
+
+    <div class="service-grid">
+      <article class="service">
+        <span class="service-number">01 /</span>
+        <h3>Flight planning</h3>
+        <p>Compare routes, timings and stopovers to find flight options that suit your itinerary and travel preferences.</p>
+      </article>
+      <article class="service">
+        <span class="service-number">02 /</span>
+        <h3>Stays &amp; hotels</h3>
+        <p>Explore accommodation options by location, comfort and budget — from city hotels to quiet countryside stays.</p>
+      </article>
+      <article class="service">
+        <span class="service-number">03 /</span>
+        <h3>Destination planning</h3>
+        <p>Discover places worth visiting, local highlights and a realistic day-by-day plan that makes the most of your time.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="destinations" id="destinations">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">A world of possibilities</div>
+        <h2>Where will you go next?</h2>
+      </div>
+      <p>A few places to spark an idea. Your own itinerary can start anywhere.</p>
+    </div>
+
+    <div class="destination-grid">
+      <article class="destination-card">
+        <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1000&q=85" alt="Paris and Eiffel Tower" loading="lazy">
+        <div class="destination-info">
+          <small>France · Europe</small>
+          <h3>Paris</h3>
+          <p>Art, architecture and slow afternoons.</p>
+        </div>
+      </article>
+
+      <article class="destination-card">
+        <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85" alt="Santorini Greece" loading="lazy">
+        <div class="destination-info">
+          <small>Greece · Europe</small>
+          <h3>Santorini</h3>
+          <p>Island views and Aegean light.</p>
+        </div>
+      </article>
+
+      <article class="destination-card">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Snow covered mountain peaks" loading="lazy">
+        <div class="destination-info">
+          <small>Pakistan · Asia</small>
+          <h3>The Northern Areas</h3>
+          <p>Mountain landscapes and open skies.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="container approach-grid">
+    <div class="approach-photo">
+      <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=85" alt="Alpine lake and mountains" loading="lazy">
+      <div class="photo-caption">Make room for wonder.</div>
+    </div>
+
+    <div>
+      <div class="section-kicker">A clear way forward</div>
+      <h2>From first thought to take-off.</h2>
+      <p class="intro-copy">
+        A good plan doesn't need to be complicated. Tell us what you have in mind and we'll help organise the pieces into a journey you can look forward to.
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <span>01</span>
+          <div><strong>Tell us what you imagine</strong><p>Share your destination, dates, interests and travel style.</p></div>
+        </div>
+        <div class="step">
+          <span>02</span>
+          <div><strong>Review your travel plan</strong><p>Explore suggested routes, stays and places to visit.</p></div>
+        </div>
+        <div class="step">
+          <span>03</span>
+          <div><strong>Prepare for departure</strong><p>Bring the details together and get ready to go.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <div class="section-kicker">Start a conversation</div>
+      <h2>Let's plan somewhere wonderful.</h2>
+      <p>
+        Have a destination in mind, or just an idea of the kind of trip you'd like? Send a few details and we'll use them as a starting point.
+      </p>
+      <div class="contact-detail">
+        <span>Email</span>
+        hello@northstartravels.example
+      </div>
+      <div class="contact-detail">
+        <span>Planning studio</span>
+        Islamabad, Pakistan · By appointment
+      </div>
+    </div>
+
+    <form id="travelForm">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" placeholder="Full name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="destination">Where would you like to go?</label>
+        <input id="destination" name="destination" type="text" placeholder="Destination or region" required>
+      </div>
+      <div class="field">
+        <label for="travellers">Number of travellers</label>
+        <select id="travellers" name="travellers" required>
+          <option value="">Select</option>
+          <option>1</option><option>2</option><option>3–4</option>
+          <option>5–6</option><option>7+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="date">Approximate departure</label>
+        <input id="date" name="date" type="date">
+      </div>
+      <div class="field">
+        <label for="duration">Trip length</label>
+        <select id="duration" name="duration">
+          <option value="">Select length</option>
+          <option>Weekend</option><option>1 week</option>
+          <option>2 weeks</option><option>3 weeks or more</option>
+          <option>Not decided</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="notes">A little more about your trip</label>
+        <textarea id="notes" name="notes" placeholder="What would make this journey special?"></textarea>
+      </div>
+      <button class="button" type="submit">Send enquiry ↗</button>
+      <div class="form-message" id="formMessage" role="status"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <a class="brand" href="#home">
+        <span class="brand-mark"><span>N</span></span>
+        <span>NORTHSTAR<small>TRAVELS</small></span>
+      </a>
+      <div class="footer-copy">Thoughtful journeys. Beautifully planned.</div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-credit">
+      © <span id="year"></span> Northstar Travels. Demonstration website created for learning purposes. All details shown are fictional.
+    </div>
+  </div>
+</footer>
+
+<script>
+// HERO SLIDESHOW
+const slides = document.querySelectorAll(".hero-slide");
+const dots = document.querySelectorAll(".slide-dot");
+let currentSlide = 0;
+let slideTimer;
+
+function showSlide(index) {
+  slides[currentSlide].classList.remove("active");
+  dots[currentSlide].classList.remove("active");
+  currentSlide = index;
+  slides[currentSlide].classList.add("active");
+  dots[currentSlide].classList.add("active");
+}
+
+function startSlideshow() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => {
+    showSlide((currentSlide + 1) % slides.length);
+  }, 5500);
+}
+
+dots.forEach((dot, index) => {
+  dot.addEventListener("click", () => {
+    showSlide(index);
+    startSlideshow();
+  });
+});
+
+startSlideshow();
+
+// MOBILE NAVIGATION
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.textContent = isOpen ? "CLOSE" : "MENU";
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "MENU";
+  });
+});
+
+// DEMONSTRATION ENQUIRY FORM
+document.getElementById("travelForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const data = new FormData(this);
+
+  const details = [
+    "Travel enquiry — Northstar Travels",
+    "",
+    `Name: ${data.get("name")}`,
+    `Email: ${data.get("email")}`,
+    `Destination: ${data.get("destination")}`,
+    `Travellers: ${data.get("travellers")}`,
+    `Departure: ${data.get("date") || "Not specified"}`,
+    `Trip length: ${data.get("duration") || "Not specified"}`,
+    "",
+    "Trip details:",
+    data.get("notes") || "None provided"
+  ].join("\n");
+
+  const subject = encodeURIComponent("Travel planning enquiry");
+  const body = encodeURIComponent(details);
+
+  document.getElementById("formMessage").textContent =
+    "Your email app should open with the enquiry. This demo form does not store submissions.";
+
+  window.location.href =
+    `mailto:hello@northstartravels.example?subject=${subject}&body=${body}`;
+});
+
+// CURRENT YEAR
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
